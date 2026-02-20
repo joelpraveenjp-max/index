@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes Manager</title>
+</head>
+<body>
+
+<h2>Notes Manager</h2>
+
+<input type="text" id="noteId" placeholder="Enter Note ID" />
+
+<button onclick="getNote()">Get Note</button>
+<button onclick="deleteNote()">Delete Note</button>
+
+<p id="result"></p>
+
+<script>
+
+const baseURL = "https://38qxq3aa7j.execute-api.us-east-1.amazonaws.com/dev/notes";
+
+function getNote() {
+
+    const noteId = document.getElementById("noteId").value;
+
+    fetch(`${baseURL}?noteId=${noteId}`)
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("result").innerText = JSON.stringify(data);
+    })
+    .catch(error => {
+        document.getElementById("result").innerText = "Error occurred";
+        console.error(error);
+    });
+}
+
+function deleteNote() {
+
+    const noteId = document.getElementById("noteId").value;
+
+    fetch(`${baseURL}?noteId=${noteId}`, {
+        method: "DELETE"
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById("result").innerText = data;
+    })
+    .catch(error => {
+        document.getElementById("result").innerText = "Error occurred";
+        console.error(error);
+    });
+}
+
+</script>
+
+</body>
+</html>
+
